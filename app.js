@@ -67,8 +67,35 @@
   const status = form.querySelector('.form-status');
   const button = form.querySelector('button[type="submit"]');
 
+  // hCaptcha erst nach der Einwilligung laden: vorher keine Anfrage an fremde Server
+  const consent = form.querySelector('input[name="consent"]');
+  const slot = form.querySelector('.captcha');
+  const SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'; // Web3Forms-Schlüssel für das kostenlose Paket
+  let widget = null;
+  let loading = false;
+  window.onCaptchaReady = () => {
+    widget = window.hcaptcha.render(slot, { sitekey: SITEKEY });
+  };
+  consent.addEventListener('change', () => {
+    if (!consent.checked || loading) return;
+    loading = true;
+    slot.hidden = false;
+    const s = document.createElement('script');
+    s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=onCaptchaReady&hl=en';
+    s.async = true;
+    s.onerror = () => { loading = false; status.className = 'form-status err'; status.textContent = 'The spam protection could not be loaded. Please reach me on LinkedIn instead.'; };
+    document.head.appendChild(s);
+  });
+  const resetCaptcha = () => { if (widget !== null) window.hcaptcha.reset(widget); };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const token = widget !== null ? window.hcaptcha.getResponse(widget) : '';
+    if (!token) {
+      status.className = 'form-status err';
+      status.textContent = 'Please confirm that you are not a robot.';
+      return;
+    }
     button.disabled = true;
     status.className = 'form-status';
     status.textContent = 'Sending…';
@@ -85,9 +112,11 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) throw new Error(data.message || res.status);
       form.reset();
+      resetCaptcha();
       status.classList.add('ok');
       status.textContent = 'Thank you, your message has been sent.';
     } catch {
+      resetCaptcha(); // ein Captcha-Token gilt nur einmal
       status.classList.add('err');
       status.textContent = 'The message could not be sent. Please try again later or reach me on LinkedIn.';
     } finally {
