@@ -256,6 +256,7 @@ h1 {
 .contrib-project:first-of-type { margin-top: 0; }
 .contrib-project a { color: var(--ink); }
 .contrib-intro { max-width: 62ch; margin: 0 0 18px; color: var(--muted); }
+.contrib-sub { margin: 26px 0 14px; font-weight: 620; }
 .contrib-also { max-width: 66ch; margin: 34px 0 0; color: var(--muted); }
 .contrib-list h4 { margin: .55rem 0 .45rem; font-size: 1.1rem; line-height: 1.35; font-weight: 650; }
 .contrib-list h4 a { color: var(--ink); text-decoration: none; }
