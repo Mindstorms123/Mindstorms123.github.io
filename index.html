@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#eef0f3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
   <meta property="og:title" content="Leon Wüste">
   <meta property="og:description" content="Computer Engineering student at Hochschule Osnabrück. Apps and small hardware for everyday problems.">
   <meta property="og:image" content="https://mindstorms123.github.io/img/makrokeyboard.jpg?v=2">
@@ -24,6 +24,7 @@
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
+      <a href="#contact">Contact</a>
       <a href="https://github.com/Mindstorms123">GitHub</a>
       <a href="https://www.linkedin.com/in/leon-w%C3%BCste/">LinkedIn</a>
     </nav>
@@ -309,6 +310,35 @@
         </div>
       </section>
 
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <header class="section-head">
+          <h2 id="contact-title">Contact</h2>
+          <p>Questions about a project, an internship or a working student position? Write me a message and I will get back to you.</p>
+        </header>
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="aab1ccd1-f991-47fd-9d02-9264372c01f7">
+          <input type="hidden" name="subject" value="Portfolio: new message">
+          <input type="hidden" name="from_name" value="Leon Wüste · Portfolio">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field-row">
+            <label>Name
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label>Email
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+          </div>
+          <label>Message
+            <textarea name="message" rows="6" required></textarea>
+          </label>
+          <p class="form-note">Your message is passed on to me by <a href="https://web3forms.com/privacy">Web3Forms</a>. I only use your details to reply.</p>
+          <p class="form-actions">
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <span class="form-status" role="status" aria-live="polite"></span>
+          </p>
+        </form>
+      </section>
+
       <footer class="foot">
         <p>© 2026 Leon Wüste</p>
         <p>Portrait: ROSEN Group</p>
@@ -317,6 +347,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=6" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

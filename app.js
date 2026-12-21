@@ -59,3 +59,39 @@
     });
   }
 })();
+
+// Kontaktformular: ohne Seitenwechsel senden (ohne JavaScript geht es per normalem POST)
+(() => {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.className = 'form-status';
+    status.textContent = 'Sending…';
+    // Betreff mit Namen, damit man die Mail im Posteingang sofort zuordnen kann
+    const body = new FormData(form);
+    const name = (body.get('name') || '').toString().trim();
+    if (name) body.set('subject', `Portfolio: message from ${name}`);
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+      form.reset();
+      status.classList.add('ok');
+      status.textContent = 'Thank you, your message has been sent.';
+    } catch {
+      status.classList.add('err');
+      status.textContent = 'The message could not be sent. Please try again later or reach me on LinkedIn.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
