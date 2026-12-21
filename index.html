@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#eef0f3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <meta property="og:title" content="Leon Wüste">
   <meta property="og:description" content="Computer Engineering student at Hochschule Osnabrück. Apps and small hardware for everyday problems.">
   <meta property="og:image" content="https://mindstorms123.github.io/img/makrokeyboard.jpg?v=2">
@@ -300,13 +300,32 @@
               <div><dt>Tools</dt><dd>Linux (Fedora), Git, Android Studio, LaTeX</dd></div>
             </dl>
           </div>
-          <ol class="timeline" aria-label="Education and work">
-            <li><span class="when">since 2026</span><span class="what">Project developer (part-time)</span><span class="where">inlingua Osnabrück</span></li>
-            <li><span class="when">since 2026</span><span class="what">B.Sc. Computer Engineering</span><span class="where">Hochschule Osnabrück</span></li>
-            <li><span class="when">2026</span><span class="what">Deutschlandstipendium</span><span class="where">sponsored by ROSEN Group</span></li>
-            <li><span class="when">2023 – 2026</span><span class="what">Abitur, Technisches Gymnasium</span><span class="where">BBS Brinkstraße, Osnabrück</span></li>
-            <li><span class="when">2017 – 2023</span><span class="what">Erweiterter Realschulabschluss (secondary school)</span><span class="where">Realschule Georgsmarienhütte</span></li>
-          </ol>
+          <div class="tree-wrap">
+            <p class="tree-key" aria-hidden="true"><span class="k l1">Studies and school</span><span class="k l2">Work</span><span class="k l3">Scholarship</span></p>
+            <ol class="tree" aria-label="Education and work">
+              <li class="t-now" aria-hidden="true"><span class="g"><i class="lane l1"></i><i class="lane l2"></i><i class="lane l3"></i></span><span class="now">today</span></li>
+              <li class="t-row">
+                <span class="g" aria-hidden="true"><i class="lane l1"></i><i class="lane l2"></i><i class="lane l3"></i><b class="node l2 on"></b></span>
+                <span class="txt"><span class="when">since 2026</span><span class="what">Project developer (part-time)</span><span class="where">inlingua Osnabrück</span></span>
+              </li>
+              <li class="t-row">
+                <span class="g" aria-hidden="true"><i class="lane l1"></i><i class="lane l2"></i><i class="lane l3"></i><b class="node l3 on"></b></span>
+                <span class="txt"><span class="when">since 2026</span><span class="what">Deutschlandstipendium</span><span class="where">sponsored by ROSEN Group</span></span>
+              </li>
+              <li class="t-fork">
+                <span class="g" aria-hidden="true"><svg class="fork" viewBox="0 0 68 34" width="68" height="34"><path class="p2" d="M32 0 C32 20 10 14 10 34"/><path class="p3" d="M54 0 C54 24 10 12 10 34"/></svg><i class="lane l1"></i><b class="node l1 on"></b></span>
+                <span class="txt"><span class="when">since 2026</span><span class="what">B.Sc. Computer Engineering</span><span class="where">Hochschule Osnabrück</span></span>
+              </li>
+              <li class="t-row">
+                <span class="g" aria-hidden="true"><i class="lane l1"></i><b class="node l1"></b></span>
+                <span class="txt"><span class="when">2023 – 2026</span><span class="what">Abitur, Technisches Gymnasium</span><span class="where">BBS Brinkstraße, Osnabrück</span></span>
+              </li>
+              <li class="t-last">
+                <span class="g" aria-hidden="true"><i class="lane l1"></i><b class="node l1"></b></span>
+                <span class="txt"><span class="when">2017 – 2023</span><span class="what">Erweiterter Realschulabschluss (secondary school)</span><span class="where">Realschule Georgsmarienhütte</span></span>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -351,6 +370,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=10" defer></script>
+  <script src="app.js?v=11" defer></script>
 </body>
 </html>
