@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leon Wüste – Computer Engineering student, Osnabrück</title>
+  <meta name="description" content="Leon Wüste studies Computer Engineering at Hochschule Osnabrück and builds apps and small machines: notencloud, Flatrate, kladde, MyFood and a six-key macro pad.">
+  <meta name="theme-color" content="#E6E8EB">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="Leon Wüste">
+  <meta property="og:description" content="Computer Engineering student in Osnabrück. Apps and small machines for everyday problems.">
+  <meta property="og:image" content="https://mindstorms123.github.io/img/makrokeyboard.jpg">
+</head>
+<body>
+  <header class="top">
+    <span class="top-name">Leon Wüste</span>
+    <nav class="top-links" aria-label="Profiles">
+      <a href="https://github.com/Mindstorms123">GitHub</a>
+      <a href="https://orcid.org/0009-0008-8764-7443">ORCID</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Leon Wüste</h1>
+      <p class="lede">I study Computer Engineering in Osnabrück and build apps and small machines for everyday problems: sheet music for orchestras, train tickets, handwritten notes on Linux.</p>
+    </section>
+
+    <section class="board" aria-label="Projects">
+      <div class="pad-wrap">
+        <div class="pad" role="tablist" aria-label="Choose a project" aria-orientation="horizontal">
+          <a class="key" id="key-notencloud" href="#notencloud" role="tab" aria-controls="notencloud" data-hotkey="1">
+            <span class="hotkey" aria-hidden="true">1</span>
+            <svg class="legend" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 22V9l12-3v13"/><path d="M12 13l12-3"/><circle cx="9" cy="22.5" r="3"/><circle cx="21" cy="19.5" r="3"/></svg>
+            <span class="key-label">notencloud</span>
+          </a>
+          <a class="key" id="key-flatrate" href="#flatrate" role="tab" aria-controls="flatrate" data-hotkey="2">
+            <span class="hotkey" aria-hidden="true">2</span>
+            <svg class="legend" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h24v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M12 10v3M12 16v0M12 19v3"/></svg>
+            <span class="key-label">Flatrate</span>
+          </a>
+          <a class="key" id="key-kladde" href="#kladde" role="tab" aria-controls="kladde" data-hotkey="3">
+            <span class="hotkey" aria-hidden="true">3</span>
+            <svg class="legend" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25l1.5-5.5L21 7l4 4L12.5 23.5z"/><path d="M18 10l4 4"/><path d="M5 28h10"/></svg>
+            <span class="key-label">kladde</span>
+          </a>
+          <a class="key" id="key-myfood" href="#myfood" role="tab" aria-controls="myfood" data-hotkey="4">
+            <span class="hotkey" aria-hidden="true">4</span>
+            <svg class="legend" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 12c-2.5-2.5-9-2.5-10 4s3.5 11 6.5 11c1.6 0 2.1-1 3.5-1s1.9 1 3.5 1c3 0 7.5-5 6.5-11s-7.5-6.5-10-4z"/><path d="M16 12c0-3 1.5-5.5 4.5-6"/></svg>
+            <span class="key-label">MyFood</span>
+          </a>
+          <a class="key" id="key-makrokeyboard" href="#makrokeyboard" role="tab" aria-controls="makrokeyboard" data-hotkey="5">
+            <span class="hotkey" aria-hidden="true">5</span>
+            <svg class="legend" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24" rx="2"/><rect x="11" y="7.5" width="4" height="4" rx=".8"/><rect x="17" y="7.5" width="4" height="4" rx=".8"/><rect x="11" y="14" width="4" height="4" rx=".8"/><rect x="17" y="14" width="4" height="4" rx=".8"/><rect x="11" y="20.5" width="4" height="4" rx=".8"/><rect x="17" y="20.5" width="4" height="4" rx=".8"/></svg>
+            <span class="key-label">MakroKeyboard</span>
+          </a>
+          <a class="key" id="key-about" href="#about" role="tab" aria-controls="about" data-hotkey="6">
+            <span class="hotkey" aria-hidden="true">6</span>
+            <svg class="legend" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11.5" r="4.5"/><path d="M7 27c1-5.5 4.5-8 9-8s8 2.5 9 8"/></svg>
+            <span class="key-label">About me</span>
+          </a>
+        </div>
+        <p class="pad-hint" hidden>Press a key, or 1 to 6 on your keyboard.</p>
+      </div>
+
+      <div class="screens">
+        <article class="screen" id="notencloud" role="tabpanel" aria-labelledby="key-notencloud" tabindex="-1">
+          <h2>notencloud</h2>
+          <p class="pitch">Sheet music for wind orchestras and choirs. Each musician opens their own part on a tablet or phone; the scores come straight from the orchestra’s Nextcloud. It is in daily use by a local wind orchestra.</p>
+          <ul class="facts">
+            <li>Matches every part to the right instrument automatically</li>
+            <li>Pen notes on the score, also offline</li>
+            <li>Full-text search inside the PDF scores</li>
+            <li>Share a single part as a PDF</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>Built with</dt><dd>Flutter, Dart, Nextcloud</dd></div>
+            <div><dt>Runs on</dt><dd>Android, iPad, iPhone, web</dd></div>
+          </dl>
+          <p class="links">
+            <a href="https://github.com/Mindstorms123/notencloud">Source code</a>
+            <a href="https://doi.org/10.5281/zenodo.25490225">DOI 10.5281/zenodo.25490225</a>
+          </p>
+        </article>
+
+        <article class="screen" id="flatrate" role="tabpanel" aria-labelledby="key-flatrate" tabindex="-1">
+          <h2>Flatrate</h2>
+          <p class="pitch">For everyone with a Deutschlandticket, job ticket or semester ticket: find connections with live delays, get a new route when a connection breaks, and keep the ticket on the phone, even without signal.</p>
+          <ul class="facts">
+            <li>Real-time connections across Germany</li>
+            <li>Connection rescue when a train is late</li>
+            <li>Walking directions on OpenStreetMap</li>
+            <li>Wallet tickets offline, plus a Pixel Watch app</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>Built with</dt><dd>React, TypeScript, TanStack Start, Capacitor</dd></div>
+            <div><dt>Runs on</dt><dd>Android, Pixel Watch, web</dd></div>
+          </dl>
+          <p class="links">
+            <a href="https://mindstorms123.github.io/Flatrate/">Open the web app</a>
+            <a href="https://github.com/Mindstorms123/Flatrate">Source code</a>
+            <a href="https://doi.org/10.5281/zenodo.25491361">DOI 10.5281/zenodo.25491361</a>
+          </p>
+        </article>
+
+        <article class="screen" id="kladde" role="tabpanel" aria-labelledby="key-kladde" tabindex="-1">
+          <h2>kladde</h2>
+          <p class="pitch">OneNote notebooks on Linux, written with a real pen. Kladde reads and writes your notebooks through Microsoft Graph and is made for drawing tablets and 2-in-1 laptops.</p>
+          <ul class="facts">
+            <li>Pen pressure, eraser end and palm rejection</li>
+            <li>Page mode with paper patterns</li>
+            <li>Export whole notebooks to Xournal++</li>
+            <li>Updates itself from GitHub releases</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>Built with</dt><dd>Electron, JavaScript, Microsoft Graph</dd></div>
+            <div><dt>Runs on</dt><dd>Linux (AppImage, RPM, DEB)</dd></div>
+          </dl>
+          <p class="links">
+            <a href="https://github.com/Mindstorms123/kladde/releases/latest">Download</a>
+            <a href="https://github.com/Mindstorms123/kladde">Source code</a>
+            <a href="https://doi.org/10.5281/zenodo.25489871">DOI 10.5281/zenodo.25489871</a>
+          </p>
+        </article>
+
+        <article class="screen" id="myfood" role="tabpanel" aria-labelledby="key-myfood" tabindex="-1">
+          <h2>MyFood</h2>
+          <p class="pitch">An Android app against food waste. Scan what you buy, see what is already at home before you shop again, and get recipe ideas from what is there.</p>
+          <ul class="facts">
+            <li>Scan groceries by barcode</li>
+            <li>One list of everything at home</li>
+            <li>Recipe suggestions from your stock</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>Built with</dt><dd>Kotlin</dd></div>
+            <div><dt>Runs on</dt><dd>Android</dd></div>
+          </dl>
+          <p class="links">
+            <a href="https://github.com/Mindstorms123/MyFood/releases/latest">Download</a>
+            <a href="https://github.com/Mindstorms123/MyFood">Source code</a>
+            <a href="https://doi.org/10.5281/zenodo.25491363">DOI 10.5281/zenodo.25491363</a>
+          </p>
+        </article>
+
+        <article class="screen screen-photo" id="makrokeyboard" role="tabpanel" aria-labelledby="key-makrokeyboard" tabindex="-1">
+          <h2>MakroKeyboard</h2>
+          <div>
+            <p class="pitch">Six keys, an ESP32-C3 and a 3D-printed case. It sends volume, copy, paste and screenshot commands to my PC. The keys on this page are modelled on it.</p>
+            <ul class="facts">
+              <li>Volume keys repeat while held</li>
+              <li>Python host script that starts with Windows</li>
+              <li>Parts list and wiring guide in the repository</li>
+            </ul>
+            <dl class="meta">
+              <div><dt>Built with</dt><dd>ESP32-C3, Arduino (C++), Python</dd></div>
+            </dl>
+            <p class="links">
+              <a href="https://github.com/Mindstorms123/MakroKeyboard">Source code</a>
+              <a href="https://doi.org/10.5281/zenodo.25489525">DOI 10.5281/zenodo.25489525</a>
+            </p>
+          </div>
+          <img src="img/makrokeyboard.jpg" width="640" height="992" loading="lazy" alt="The macro pad: a white 3D-printed frame holding six black keycaps with white symbols for volume down, volume up, copy, paste, screenshot and folder.">
+        </article>
+
+        <article class="screen screen-photo screen-portrait" id="about" role="tabpanel" aria-labelledby="key-about" tabindex="-1">
+          <h2>About me</h2>
+          <div>
+          <p class="pitch">I study Computer Engineering (Technische Informatik, B.Sc.) at Hochschule Osnabrück and hold a Deutschlandstipendium. Before that I did my Abitur at the Technisches Gymnasium of BBS Brinkstraße in Osnabrück.</p>
+          <p class="pitch">Most of my projects start with something that annoys me or the people around me. I like taking them all the way: from the idea to an app people actually install.</p>
+          <dl class="meta">
+            <div><dt>Languages</dt><dd>Kotlin, Dart, TypeScript, JavaScript, Python, C/C++, Java</dd></div>
+            <div><dt>Every day</dt><dd>Linux (Fedora), Git, LaTeX</dd></div>
+          </dl>
+          <p class="links">
+            <a href="https://github.com/Mindstorms123">GitHub</a>
+            <a href="https://orcid.org/0009-0008-8764-7443">ORCID 0009-0008-8764-7443</a>
+          </p>
+          </div>
+          <figure>
+            <img src="img/leon.jpg" width="152" height="260" loading="lazy" alt="Leon Wüste in a dark blue jacket, holding his Deutschlandstipendium certificate.">
+            <figcaption>At the Deutschlandstipendium ceremony. Photo: ROSEN Group</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Leon Wüste. The source of this page is <a href="https://github.com/Mindstorms123/Mindstorms123.github.io">on GitHub</a>.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

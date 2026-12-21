@@ -1,8 +1,9 @@
-# Mindstorms123.github.io
+# mindstorms123.github.io
 
-This is a web page to represent my GitHub projects
+My personal page: who I am and what I build. Live at **https://mindstorms123.github.io**.
 
-  Food Manager:
-   # https://github.com/Mindstorms123/Food_Manager
+The projects sit behind a six-key pad modelled on my [MakroKeyboard](https://github.com/Mindstorms123/MakroKeyboard) – press a key, or 1 to 6 on your keyboard.
 
-    
+Plain HTML, CSS and a little JavaScript; no build step, no trackers, no external requests. The font is [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License), hosted here.
+
+The portrait photo is by ROSEN Group (Deutschlandstipendium ceremony) and is not covered by any license of this repository.
