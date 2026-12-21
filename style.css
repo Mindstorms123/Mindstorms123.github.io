@@ -226,6 +226,7 @@ h1 {
 .media-window img { border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 24px 44px -20px rgba(60, 40, 10, .45); }
 .media-bleed { justify-content: flex-start; align-items: flex-start; padding: 48px 0 0 40px; overflow: hidden; }
 .media-bleed img { width: 125%; max-width: none; border-radius: 12px 0 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -20px rgba(0, 0, 0, .7); }
+.media-pad img { width: min(100%, 440px); filter: drop-shadow(0 22px 26px rgba(21, 32, 43, .26)); }
 .media-photo img { max-height: 340px; width: auto; border-radius: 10px; box-shadow: 0 24px 44px -18px rgba(0, 0, 0, .8); }
 
 .body { padding: 36px 40px 34px; }
