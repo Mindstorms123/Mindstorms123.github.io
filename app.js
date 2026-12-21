@@ -1,7 +1,7 @@
 // Das Pad als Inhaltsverzeichnis: Tasten springen zu den Abschnitten,
 // die Taste des sichtbaren Abschnitts leuchtet. Ziffern 1–6 wie am echten Pad.
 (() => {
-  const keys = [...document.querySelectorAll('.pad .key')];
+  const keys = [...document.querySelectorAll('.rail .key')];
   const sections = keys.map((k) => document.getElementById(k.dataset.target));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

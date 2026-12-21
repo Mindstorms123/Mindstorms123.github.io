@@ -244,6 +244,30 @@ h1 {
 .doi { font-size: .88rem; color: var(--muted); }
 .doi:hover { color: var(--link); }
 
+/* MakroKeyboard als Produktansicht */
+.media-device {
+  min-height: 460px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 58%, rgba(200, 146, 60, .16), transparent 70%),
+    var(--tint);
+}
+.device { position: relative; width: 230px; transform: perspective(1100px) rotateX(24deg) rotateZ(-9deg); }
+.device .case { box-shadow: 0 0 0 1px #d8d6cf, inset 0 1px 0 #fff, inset 0 -3px 0 #e1dfd8, 0 50px 60px -24px rgba(0, 0, 0, .75); }
+.device .legend { width: 54%; stroke-width: 2.2; }
+.device .cap { transform: translateY(-6px); box-shadow: 0 6px 0 #0b0c0e, inset 0 1px 0 rgba(255, 255, 255, .07); }
+.cable {
+  position: absolute; left: 50%; bottom: 100%;
+  width: 22px; height: 70px; margin-left: -11px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(90deg, #1b1d21, #3a3e45 45%, #1b1d21);
+}
+.cable::after {             /* Stecker */
+  content: ""; position: absolute; left: -5px; bottom: -4px;
+  width: 32px; height: 22px; border-radius: 4px;
+  background: linear-gradient(90deg, #8d939b, #d5d9de 45%, #8d939b);
+}
+
 /* Über mich */
 .about { scroll-margin-top: calc(var(--bar-h) + 24px); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); }
@@ -286,12 +310,13 @@ h1 {
     padding: 0;
     transform: translateX(-50%);
   }
-  .case { padding: 7px; border-radius: 12px; }
-  .pad { grid-template-columns: repeat(6, 44px); gap: 7px; padding: 7px; }
+  .rail .case { padding: 7px; border-radius: 12px; }
+  .rail .pad { grid-template-columns: repeat(6, 44px); gap: 7px; padding: 7px; }
   .key-label, .hotkey, .rail-note { display: none; }
-  .legend { width: 52%; }
-  .cap { transform: translateY(-3px); box-shadow: 0 3px 0 #0b0c0e; }
-  .key:hover .cap { transform: translateY(-3px); }
+  .rail .legend { width: 52%; }
+  .rail .cap { transform: translateY(-3px); box-shadow: 0 3px 0 #0b0c0e; }
+  .rail .key:hover .cap { transform: translateY(-3px); }
+  .device { width: 190px; }
   .hero { padding-top: 36px; }
   .project, .project:nth-of-type(even) { grid-template-columns: 1fr; }
   .project:nth-of-type(even) .media { order: 0; }
@@ -304,7 +329,7 @@ h1 {
 @media (max-width: 420px) {
   .hero-id { gap: 16px; }
   .avatar { width: 72px; height: 72px; }
-  .pad { grid-template-columns: repeat(6, 40px); }
+  .rail .pad { grid-template-columns: repeat(6, 40px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
