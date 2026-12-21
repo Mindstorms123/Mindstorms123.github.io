@@ -1,62 +1,61 @@
-// Das Pad: Tasten wählen ein Projekt. Ohne JavaScript sind alle Projekte untereinander sichtbar.
+// Das Pad als Inhaltsverzeichnis: Tasten springen zu den Abschnitten,
+// die Taste des sichtbaren Abschnitts leuchtet. Ziffern 1–6 wie am echten Pad.
 (() => {
   const keys = [...document.querySelectorAll('.pad .key')];
-  const screens = keys.map((k) => document.getElementById(k.getAttribute('aria-controls')));
+  const sections = keys.map((k) => document.getElementById(k.dataset.target));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function select(index, { focusKey = false, updateHash = true } = {}) {
+  function mark(index) {
     keys.forEach((key, i) => {
-      const on = i === index;
-      key.setAttribute('aria-selected', String(on));
-      key.tabIndex = on ? 0 : -1;
-      screens[i].hidden = !on;
+      if (i === index) key.setAttribute('aria-current', 'true');
+      else key.removeAttribute('aria-current');
     });
-    if (focusKey) keys[index].focus();
-    if (updateHash) history.replaceState(null, '', '#' + screens[index].id);
   }
 
   function tap(index) {
     keys[index].classList.add('tap');
-    setTimeout(() => keys[index].classList.remove('tap'), 120);
+    setTimeout(() => keys[index].classList.remove('tap'), 140);
+  }
+
+  function go(index) {
+    const target = sections[index];
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + target.id);
+    mark(index);
   }
 
   keys.forEach((key, i) => {
     key.addEventListener('click', (e) => {
       e.preventDefault();
-      select(i);
-    });
-    key.addEventListener('keydown', (e) => {
-      // Pfeiltasten im 2×3-Raster
-      const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 };
-      let next = null;
-      if (e.key in moves) next = i + moves[e.key];
-      if (e.key === 'Home') next = 0;
-      if (e.key === 'End') next = keys.length - 1;
-      if (next === null || next < 0 || next >= keys.length) return;
-      e.preventDefault();
-      select(next, { focusKey: true });
+      tap(i);
+      go(i);
     });
   });
 
-  // Ziffern 1–6 wie beim echten Makro-Pad
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
-    if (e.target.closest('input, textarea, [contenteditable]')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
     const index = Number(e.key) - 1;
     if (!Number.isInteger(index) || index < 0 || index >= keys.length) return;
-    select(index);
     tap(index);
+    go(index);
   });
 
-  const fromHash = screens.findIndex((s) => '#' + s.id === location.hash);
-  select(fromHash >= 0 ? fromHash : 0, { updateHash: fromHash >= 0 });
-  document.querySelector('.pad-hint').hidden = false;
+  // Welcher Abschnitt ist gerade in der Mitte des Bildschirms?
+  const visible = new Map();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => visible.set(entry.target, entry.isIntersecting));
+    const index = sections.findIndex((s) => visible.get(s));
+    if (index >= 0) mark(index);
+    else if (window.scrollY < sections[0].offsetTop - window.innerHeight / 2) mark(-1);
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach((s) => observer.observe(s));
 
   // Einmal beim Laden: die Symbole leuchten der Reihe nach auf
   if (!reduceMotion) {
     keys.forEach((key, i) => {
-      setTimeout(() => key.classList.add('lit'), 120 + i * 70);
-      setTimeout(() => key.classList.remove('lit'), 120 + i * 70 + 160);
+      setTimeout(() => key.classList.add('lit'), 250 + i * 80);
+      setTimeout(() => key.classList.remove('lit'), 250 + i * 80 + 180);
     });
   }
 })();
