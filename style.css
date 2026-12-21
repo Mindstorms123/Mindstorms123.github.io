@@ -245,6 +245,24 @@ h1 {
 .doi { font-size: .88rem; color: var(--muted); }
 .doi:hover { color: var(--link); }
 
+/* Beiträge zu Open Source */
+.contributions { scroll-margin-top: calc(var(--bar-h) + 24px); }
+.contrib-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.contrib-list li { padding: 22px 26px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.contrib-meta { margin: 0; font-size: .85rem; color: var(--muted); }
+.contrib-meta a { color: inherit; }
+.area { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 6px; background: #f3ead9; color: #7a5520; font-weight: 600; }
+.contrib-project { margin: 34px 0 .3rem; font-size: 1.35rem; font-weight: 680; }
+.contrib-project:first-of-type { margin-top: 0; }
+.contrib-project a { color: var(--ink); }
+.contrib-intro { max-width: 62ch; margin: 0 0 18px; color: var(--muted); }
+.contrib-also { max-width: 66ch; margin: 34px 0 0; color: var(--muted); }
+.contrib-list h4 { margin: .55rem 0 .45rem; font-size: 1.1rem; line-height: 1.35; font-weight: 650; }
+.contrib-list h4 a { color: var(--ink); text-decoration: none; }
+.contrib-list h4 a:hover { color: var(--link); text-decoration: underline; }
+.contrib-list li > p:last-child { margin: 0; color: #3a4651; font-size: .98rem; }
+.contrib-more { margin: 18px 0 0; }
+
 /* Über mich */
 .about { scroll-margin-top: calc(var(--bar-h) + 24px); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); }
@@ -300,6 +318,8 @@ h1 {
   .media-bleed { padding: 28px 0 0 22px; }
   .body { padding: 26px 22px 28px; }
   .about-grid { grid-template-columns: 1fr; }
+  .contrib-list { grid-template-columns: 1fr; }
+  .contrib-list li { padding: 18px 20px 20px; }
 }
 
 @media (max-width: 420px) {
