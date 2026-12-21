@@ -317,6 +317,15 @@ h1 {
 .foot p { margin: 0; }
 .foot a { color: inherit; margin-right: 16px; }
 
+/* Impressum und Datenschutz */
+.legal { max-width: 720px; margin: 0 auto; padding: 56px 24px 0; }
+.legal h1 { margin: 0 0 1.2rem; }
+.legal h2 { margin: 2.2rem 0 .5rem; font-size: 1.2rem; font-weight: 680; }
+.legal p { margin: 0 0 .9rem; }
+.legal-lead { font-size: 1.1rem; }
+.legal-date { margin-top: 2.5rem !important; color: var(--muted); font-size: .9rem; }
+.legal-foot { max-width: 720px; margin: 72px auto 0; padding-inline: 24px; }
+
 /* Tablets und Handys: Pad als Leiste unten */
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; padding-bottom: 96px; }
