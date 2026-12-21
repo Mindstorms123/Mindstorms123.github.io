@@ -369,6 +369,10 @@ h1 {
 .legal p { margin: 0 0 .9rem; }
 /* Störzeichen gegen Adress-Sammler: für Menschen unsichtbar */
 .d { display: none; }
+/* 404-Seite */
+.notfound { padding-block: 12vh 16vh; }
+.nf-code { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ochre); letter-spacing: .04em; }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .legal-lead { font-size: 1.1rem; }
 .legal-date { margin-top: 2.5rem !important; color: var(--muted); font-size: .9rem; }
 .legal-foot { max-width: 720px; margin: 72px auto 0; padding-inline: 24px; }
