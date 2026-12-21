@@ -314,6 +314,15 @@ h1 {
 .t-fork .node { top: 32px; }
 .t-fork .txt { padding-top: 27px; }
 .t-last .lane.l1 { bottom: auto; height: 6px; }
+/* Verbindung vom Punkt zum Text, damit klar ist, was zu welchem Strang gehört */
+.tree .node::after { content: ""; position: absolute; top: 50%; left: calc(100% + 4px); height: 2px; margin-top: -1px; border-radius: 1px; }
+.tree .node.l1::after { width: 42px; background: var(--c1); }
+.tree .node.l2::after { width: 20px; background: var(--c2); }
+.tree .node.l3::after { width: 0; }
+.tree .on-l1 .when { color: #5d6975; }
+.tree .on-l2 .when { color: #9a6a22; }
+.tree .on-l3 .when { color: var(--c3); }
+.tree .when { font-weight: 600; }
 .when { font-size: .85rem; color: var(--muted); }
 .what { font-weight: 620; }
 .where { color: var(--muted); }
