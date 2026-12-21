@@ -81,7 +81,7 @@
     loading = true;
     slot.hidden = false;
     const s = document.createElement('script');
-    s.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=onCaptchaReady&hl=en';
+    s.src = 'https://js.hcaptcha.com/1/api.js?recaptchacompat=off&render=explicit&onload=onCaptchaReady&hl=en';
     s.async = true;
     s.onerror = () => { loading = false; status.className = 'form-status err'; status.textContent = 'The spam protection could not be loaded. Please reach me on LinkedIn instead.'; };
     document.head.appendChild(s);
@@ -115,7 +115,8 @@
       resetCaptcha();
       status.classList.add('ok');
       status.textContent = 'Thank you, your message has been sent.';
-    } catch {
+    } catch (err) {
+      console.warn('Web3Forms:', err.message);
       resetCaptcha(); // ein Captcha-Token gilt nur einmal
       status.classList.add('err');
       status.textContent = 'The message could not be sent. Please try again later or reach me on LinkedIn.';
