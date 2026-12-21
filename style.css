@@ -279,7 +279,7 @@ h1 {
 /* Tablets und Handys: Pad als Leiste unten */
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; padding-bottom: 96px; }
-  .bar nav a:nth-child(3) { display: none; }
+  .bar nav a:nth-child(n+3) { display: none; }
   .rail {
     position: fixed; z-index: 40;
     top: auto; bottom: 12px; left: 50%;
