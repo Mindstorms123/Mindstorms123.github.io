@@ -59,3 +59,35 @@
     });
   }
 })();
+
+// Kontaktformular: ohne Seitenwechsel senden (ohne JavaScript geht es per normalem POST)
+(() => {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    status.className = 'form-status';
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+      form.reset();
+      status.classList.add('ok');
+      status.textContent = 'Thank you, your message has been sent.';
+    } catch {
+      status.classList.add('err');
+      status.textContent = 'The message could not be sent. Please try again later or reach me on LinkedIn.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
