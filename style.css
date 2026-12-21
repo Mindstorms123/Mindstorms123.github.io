@@ -300,6 +300,8 @@ h1 {
 .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 3px solid var(--ochre); outline-offset: 1px; border-color: transparent; }
 .hp { position: absolute; left: -9999px; }
 .form-note { margin: 0; font-size: .85rem; color: var(--muted); }
+.contact-form .consent { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; font-weight: 400; color: var(--muted); line-height: 1.5; }
+.contact-form .consent input { width: 18px; height: 18px; flex: none; margin: 2px 0 0; accent-color: var(--ink); }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 4px 0 0; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 .form-status { font-size: .95rem; }
@@ -316,6 +318,15 @@ h1 {
 }
 .foot p { margin: 0; }
 .foot a { color: inherit; margin-right: 16px; }
+
+/* Impressum und Datenschutz */
+.legal { max-width: 720px; margin: 0 auto; padding: 56px 24px 0; }
+.legal h1 { margin: 0 0 1.2rem; }
+.legal h2 { margin: 2.2rem 0 .5rem; font-size: 1.2rem; font-weight: 680; }
+.legal p { margin: 0 0 .9rem; }
+.legal-lead { font-size: 1.1rem; }
+.legal-date { margin-top: 2.5rem !important; color: var(--muted); font-size: .9rem; }
+.legal-foot { max-width: 720px; margin: 72px auto 0; padding-inline: 24px; }
 
 /* Tablets und Handys: Pad als Leiste unten */
 @media (max-width: 899px) {
