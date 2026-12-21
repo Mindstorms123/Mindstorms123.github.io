@@ -281,6 +281,48 @@ h1 {
   background: var(--paper); border: 2px solid var(--ochre);
 }
 .timeline li:first-child::before { background: var(--ochre); }
+/* Werdegang als Git-Graph: Schule ist der Hauptstrang, 2026 zweigen Job und Stipendium ab */
+.tree-wrap { --c1: #8a96a3; --c2: var(--ochre); --c3: #3f6f9e; }
+.tree-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; font-size: .82rem; color: var(--muted); }
+.tree-key .k::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; vertical-align: .05em; }
+.tree-key .l1::before { background: var(--c1); }
+.tree-key .l2::before { background: var(--c2); }
+.tree-key .l3::before { background: var(--c3); }
+.tree { margin: 0; padding: 0; list-style: none; }
+.tree li { position: relative; display: grid; grid-template-columns: 68px minmax(0, 1fr); }
+.tree .g { position: relative; }
+.tree .txt { display: grid; padding: 0 0 26px; }
+.tree .lane { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; }
+.tree .lane.l1 { left: 10px; background: var(--c1); }
+.tree .lane.l2 { left: 32px; background: var(--c2); }
+.tree .lane.l3 { left: 54px; background: var(--c3); }
+.tree .node { position: absolute; top: 5px; width: 12px; height: 12px; margin-left: -6px; border: 2px solid; border-radius: 50%; background: var(--paper); }
+.tree .node.l1 { left: 10px; border-color: var(--c1); }
+.tree .node.l2 { left: 32px; border-color: var(--c2); }
+.tree .node.l3 { left: 54px; border-color: var(--c3); }
+.tree .node.on.l1 { background: var(--c1); }
+.tree .node.on.l2 { background: var(--c2); }
+.tree .node.on.l3 { background: var(--c3); }
+.tree .node.on { box-shadow: 0 0 0 4px var(--paper); }
+.t-now { height: 30px; }
+.t-now .g { -webkit-mask: linear-gradient(transparent, #000 85%); mask: linear-gradient(transparent, #000 85%); }
+.t-now .now { align-self: start; font-size: .8rem; color: var(--muted); }
+.t-fork .fork { position: absolute; top: 0; left: 0; fill: none; stroke-width: 2; }
+.t-fork .fork .p2 { stroke: var(--c2); }
+.t-fork .fork .p3 { stroke: var(--c3); }
+.t-fork .lane.l1 { top: 0; }
+.t-fork .node { top: 32px; }
+.t-fork .txt { padding-top: 27px; }
+.t-last .lane.l1 { bottom: auto; height: 6px; }
+/* Verbindung vom Punkt zum Text, damit klar ist, was zu welchem Strang gehört */
+.tree .node::after { content: ""; position: absolute; top: 50%; left: calc(100% + 4px); height: 2px; margin-top: -1px; border-radius: 1px; }
+.tree .node.l1::after { width: 42px; background: var(--c1); }
+.tree .node.l2::after { width: 20px; background: var(--c2); }
+.tree .node.l3::after { width: 0; }
+.tree .on-l1 .when { color: #5d6975; }
+.tree .on-l2 .when { color: #9a6a22; }
+.tree .on-l3 .when { color: var(--c3); }
+.tree .when { font-weight: 600; }
 .when { font-size: .85rem; color: var(--muted); }
 .what { font-weight: 620; }
 .where { color: var(--muted); }
