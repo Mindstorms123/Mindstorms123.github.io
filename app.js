@@ -115,8 +115,7 @@
       resetCaptcha();
       status.classList.add('ok');
       status.textContent = 'Thank you, your message has been sent.';
-    } catch (err) {
-      console.warn('Web3Forms:', err.message);
+    } catch {
       resetCaptcha(); // ein Captcha-Token gilt nur einmal
       status.classList.add('err');
       status.textContent = 'The message could not be sent. Please try again later or reach me on LinkedIn.';
