@@ -72,11 +72,15 @@
     button.disabled = true;
     status.className = 'form-status';
     status.textContent = 'Sending…';
+    // Betreff mit Namen, damit man die Mail im Posteingang sofort zuordnen kann
+    const body = new FormData(form);
+    const name = (body.get('name') || '').toString().trim();
+    if (name) body.set('subject', `Portfolio: message from ${name}`);
     try {
       const res = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        body,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) throw new Error(data.message || res.status);
