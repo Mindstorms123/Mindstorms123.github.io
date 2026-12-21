@@ -367,6 +367,8 @@ h1 {
 .legal h1 { margin: 0 0 1.2rem; }
 .legal h2 { margin: 2.2rem 0 .5rem; font-size: 1.2rem; font-weight: 680; }
 .legal p { margin: 0 0 .9rem; }
+/* Störzeichen gegen Adress-Sammler: für Menschen unsichtbar */
+.d { display: none; }
 .legal-lead { font-size: 1.1rem; }
 .legal-date { margin-top: 2.5rem !important; color: var(--muted); font-size: .9rem; }
 .legal-foot { max-width: 720px; margin: 72px auto 0; padding-inline: 24px; }
