@@ -252,9 +252,14 @@ h1 {
 .contrib-meta { margin: 0; font-size: .85rem; color: var(--muted); }
 .contrib-meta a { color: inherit; }
 .area { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 6px; background: #f3ead9; color: #7a5520; font-weight: 600; }
-.contrib-list h3 { margin: .55rem 0 .45rem; font-size: 1.1rem; line-height: 1.35; font-weight: 650; }
-.contrib-list h3 a { color: var(--ink); text-decoration: none; }
-.contrib-list h3 a:hover { color: var(--link); text-decoration: underline; }
+.contrib-project { margin: 34px 0 .3rem; font-size: 1.35rem; font-weight: 680; }
+.contrib-project:first-of-type { margin-top: 0; }
+.contrib-project a { color: var(--ink); }
+.contrib-intro { max-width: 62ch; margin: 0 0 18px; color: var(--muted); }
+.contrib-also { max-width: 66ch; margin: 34px 0 0; color: var(--muted); }
+.contrib-list h4 { margin: .55rem 0 .45rem; font-size: 1.1rem; line-height: 1.35; font-weight: 650; }
+.contrib-list h4 a { color: var(--ink); text-decoration: none; }
+.contrib-list h4 a:hover { color: var(--link); text-decoration: underline; }
 .contrib-list li > p:last-child { margin: 0; color: #3a4651; font-size: .98rem; }
 .contrib-more { margin: 18px 0 0; }
 
