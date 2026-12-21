@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#eef0f3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
   <meta property="og:title" content="Leon Wüste">
   <meta property="og:description" content="Computer Engineering student at Hochschule Osnabrück. Apps and small hardware for everyday problems.">
   <meta property="og:image" content="https://mindstorms123.github.io/img/makrokeyboard.jpg?v=2">
@@ -249,6 +249,29 @@
               <p>Clearer setup, including on Android 17, which hides whether developer options are on. Buttons open Android’s settings right at the entry to change.</p>
             </li>
         </ul>
+        <p class="contrib-sub">In review:</p>
+        <ul class="contrib-list">
+            <li>
+              <p class="contrib-meta"><span class="area">app, guest</span> <a href="https://github.com/tiann/iDroid/pull/4026">#4026</a> · in review</p>
+              <h4><a href="https://github.com/tiann/iDroid/pull/4026">Send iOS’s AirDrop shares with Android’s Quick Share</a></h4>
+              <p>AirDrop never found anyone, because the radio link it needs is missing. Tapping AirDrop in iOS now hands the files to Quick Share, which can send them to iPhones nearby.</p>
+            </li>
+            <li>
+              <p class="contrib-meta"><span class="area">app</span> <a href="https://github.com/tiann/iDroid/pull/3858">#3858</a> · in review</p>
+              <h4><a href="https://github.com/tiann/iDroid/pull/3858">One performance mode switch for the iPhone</a></h4>
+              <p>A single switch for hot or low-memory phones: it turns on iOS’s reduced motion and transparency, caps the refresh rate at 60 Hz and renders at a lower resolution.</p>
+            </li>
+            <li>
+              <p class="contrib-meta"><span class="area">app</span> <a href="https://github.com/tiann/iDroid/pull/3859">#3859</a> · in review</p>
+              <h4><a href="https://github.com/tiann/iDroid/pull/3859">Let the right edge go back in iOS</a></h4>
+              <p>On Android, a swipe from either edge goes back. Now the right edge does that in iOS too, following the finger, with “forward” and “home screen” as options.</p>
+            </li>
+            <li>
+              <p class="contrib-meta"><span class="area">app</span> <a href="https://github.com/tiann/iDroid/pull/4024">#4024</a> · in review</p>
+              <h4><a href="https://github.com/tiann/iDroid/pull/4024">Start iOS again after the GPU’s device is lost</a></h4>
+              <p>When the GPU driver fails, iOS used to sit behind a black screen. The app now notices, restarts iOS with a short message and stops after a second failure instead of looping.</p>
+            </li>
+        </ul>
         <p class="contrib-more"><a href="https://github.com/tiann/iDroid/pulls?q=is%3Apr+author%3AMindstorms123">All my pull requests to iDroid</a></p>
 
         <h3 class="contrib-project"><a href="https://github.com/rclone/rclone">rclone</a></h3>
@@ -293,6 +316,6 @@
     </main>
   </div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>
