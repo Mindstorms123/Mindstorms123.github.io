@@ -220,6 +220,36 @@
         </article>
       </section>
 
+      <section id="contributions" class="contributions" aria-labelledby="contrib-title">
+        <header class="section-head">
+          <h2 id="contrib-title">Open source contributions</h2>
+          <p><a href="https://github.com/tiann/iDroid">iDroid</a> runs unmodified iOS natively on Android, inside an ordinary app, and has more than 18,000 stars on GitHub. I tested it on my Pixel 8a, tracked down problems and fixed them. Four of my changes are part of the project:</p>
+        </header>
+        <ul class="contrib-list">
+            <li>
+              <p class="contrib-meta"><span class="area">kernel</span> <a href="https://github.com/tiann/iDroid/pull/3856">#3856</a> · merged</p>
+              <h3><a href="https://github.com/tiann/iDroid/pull/3856">Back off from processes iOS restarts after every memory-pressure kill</a></h3>
+              <p>When memory runs low, iOS kept relaunching the same extension only to have it killed again every 20 seconds. The wait now doubles each time, up to about ten minutes, which saves CPU time and heat.</p>
+            </li>
+            <li>
+              <p class="contrib-meta"><span class="area">kernel</span> <a href="https://github.com/tiann/iDroid/pull/3996">#3996</a> · merged</p>
+              <h3><a href="https://github.com/tiann/iDroid/pull/3996">Keep a process’s own container when it uses another app’s token</a></h3>
+              <p>Safari lost access to its own data as soon as it was given access to another app’s data, and silently cancelled downloads. A process now keeps its own container.</p>
+            </li>
+            <li>
+              <p class="contrib-meta"><span class="area">fwprep</span> <a href="https://github.com/tiann/iDroid/pull/3997">#3997</a> · merged</p>
+              <h3><a href="https://github.com/tiann/iDroid/pull/3997">Start Wallet’s pass library on demand</a></h3>
+              <p>Tickets and other passes can be added to Wallet from Safari. Apple Pay stays off, since it needs hardware Android phones do not have.</p>
+            </li>
+            <li>
+              <p class="contrib-meta"><span class="area">app</span> <a href="https://github.com/tiann/iDroid/pull/3857">#3857</a> · merged</p>
+              <h3><a href="https://github.com/tiann/iDroid/pull/3857">Guide the child process limit as two visible steps</a></h3>
+              <p>Clearer setup, including on Android 17, which hides whether developer options are on. Buttons open Android’s settings right at the entry to change.</p>
+            </li>
+        </ul>
+        <p class="contrib-more"><a href="https://github.com/tiann/iDroid/pulls?q=is%3Apr+author%3AMindstorms123">All my pull requests to iDroid</a></p>
+      </section>
+
       <section id="about" class="about" aria-labelledby="about-title">
         <header class="section-head">
           <h2 id="about-title">About</h2>
