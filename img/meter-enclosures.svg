@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Technical outline of the snap-fit BK-G4 M gas meter enclosure and the Hichi IR heat meter reader with ESP32-C3 Super Mini.">
+  <defs>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#15202b" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- Subtle technical drafting grid -->
+  <g stroke="#1b4d45" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640"/>
+    <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
+  </g>
+
+  <!-- 1) Gas meter L-shaped stepped enclosure (exact proportions: 74.2 x 39.5 mm, scale ~4.8x) -->
+  <g transform="translate(142, 48)" filter="url(#sh)">
+    <!-- Outer body -->
+    <path d="M 0 112 L 0 156 L 236 156 L 236 190 L 356 190 L 356 84 L 274 84 L 274 0 L 226 0 L 226 84 L 210 84 L 210 112 Z" fill="#179b88" stroke="#0d5b50" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Recessed sensor pocket (MK04-1A71B) -->
+    <rect x="9" y="112" width="114" height="31" rx="2" fill="#0d5b50" fill-opacity="0.45"/>
+    <!-- 5th snap clip slot -->
+    <rect x="44" y="146" width="44" height="6" rx="1.5" fill="#e6f5f2" fill-opacity="0.8"/>
+    <!-- M5 45-degree teardrop hole -->
+    <path d="M 240 30 L 250 16 L 260 30 A 11 11 0 1 1 240 30 Z" fill="#0d5b50" fill-opacity="0.55" stroke="#e6f5f2" stroke-opacity="0.7" stroke-width="1.5"/>
+    <!-- ESP32-C3 chamber -->
+    <rect x="245" y="93" width="102" height="88" rx="2" fill="#0e6e60" stroke="#e6f5f2" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- PCB outline inside -->
+    <rect x="250" y="98" width="92" height="78" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <rect x="331" y="118" width="14" height="38" rx="3" fill="#cbd5e1"/>
+    <rect x="253" y="128" width="9" height="18" rx="1" fill="#e2e8f0"/>
+    <!-- Label -->
+    <text x="12" y="177" fill="#0d5b50" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.04em">BK-G4 M · 5-POINT SNAP-FIT</text>
+  </g>
+
+  <!-- 2) Hichi IR Kombi head (exact proportions: 52.2 x 31.6 mm, scale ~4.8x) -->
+  <g transform="translate(194, 248)" filter="url(#sh)">
+    <!-- Outer hull -->
+    <path d="M 76 0 L 210 0 L 210 152 L 76 152 A 76 76 0 0 1 76 0 Z" fill="#24364a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- IR window -->
+    <circle cx="76" cy="76" r="33" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+    <!-- 6x magnet pockets (ring radius 11.15 mm * 4.8 = 53.5 px) -->
+    <g fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2">
+      <circle cx="129.5" cy="76" r="14.5"/>
+      <circle cx="102.8" cy="122.3" r="14.5"/>
+      <circle cx="49.2" cy="122.3" r="14.5"/>
+      <circle cx="22.5" cy="76" r="14.5"/>
+      <circle cx="49.2" cy="29.7" r="14.5"/>
+      <circle cx="102.8" cy="29.7" r="14.5"/>
+    </g>
+    <!-- ESP32-C3 chamber -->
+    <rect x="148" y="20" width="52" height="112" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <rect x="158" y="130" width="32" height="12" rx="4" fill="#cbd5e1"/>
+    <text x="12" y="172" fill="#24364a" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.04em">HICHI IR + C3 · 6× Ø6×2 mm</text>
+  </g>
+</svg>

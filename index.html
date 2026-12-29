@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leon Wüste – Computer Engineering student at Hochschule Osnabrück</title>
-  <meta name="description" content="Leon Wüste studies Computer Engineering at Hochschule Osnabrück and builds apps and small hardware: notencloud, Flatrate, kladde, MyFood and a six-key macro pad.">
+  <meta name="description" content="Leon Wüste studies Computer Engineering at Hochschule Osnabrück and builds apps and small hardware: notencloud, Flatrate, kladde, MyFood, MakroKeyboard and ESP32-C3 meter enclosures.">
   <meta name="theme-color" content="#eef0f3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,7 +99,7 @@
         <p class="intro">I build apps and small hardware for everyday problems: sheet music for orchestras, train tickets, handwritten notes on Linux. I like taking an idea all the way to a release people actually install.</p>
         <ul class="facts-row" aria-label="Highlights">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>Deutschlandstipendium scholar</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>5 projects archived with a DOI</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>6 projects archived with a DOI</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Georgsmarienhütte, Germany</li>
         </ul>
         <p class="actions">
@@ -225,6 +225,27 @@
             </p>
           </div>
         </article>
+
+        <article class="project" id="meter-enclosures" style="--tint: #d7ece8">
+          <div class="media media-pad">
+            <img src="img/meter-enclosures.svg" width="640" height="420" loading="lazy" alt="Technical outline of the snap-fit L-shaped BK-G4 M gas meter enclosure and the round Hichi IR heat meter reader with ESP32-C3 Super Mini.">
+          </div>
+          <div class="body">
+            <p class="kind">Parametric 3D-print enclosures and ESPHome configs</p>
+            <h3>ESP32-C3 Meter Enclosures</h3>
+            <p>Support-free, glue-free snap-fit enclosures for reading BK-G4 M gas meters (Meder MK04-1A71B reed sensor) and Engelmann SensoStar E heat meters (Hichi TTL IR reader with 6× Ø 6×2 mm magnets and optional 0.4 mm clip-on faceplate) with an ESP32-C3 Super Mini.</p>
+            <ul class="points">
+              <li>Five-point snap-fit lid, internal PCB hold-downs and 45° teardrop M5 mount</li>
+              <li>Fully parametric OpenSCAD files for custom magnet and screw sizes</li>
+              <li>Includes starter ESPHome configs for Home Assistant (multi-head UART switching)</li>
+            </ul>
+            <p class="stack">OpenSCAD, PETG, ESP32-C3, ESPHome</p>
+            <p class="links">
+              <a class="btn btn-small" href="https://github.com/Mindstorms123/esp32-c3-meter-enclosures">Source code</a>
+              <a class="doi" href="https://doi.org/10.5281/zenodo.25760590">DOI 10.5281/zenodo.25760590</a>
+            </p>
+          </div>
+        </article>
       </section>
 
       <section id="contributions" class="contributions" aria-labelledby="contrib-title">
@@ -233,8 +254,13 @@
           <p>When a tool I use has a problem, I track it down and send the fix upstream.</p>
         </header>
         <h3 class="contrib-project"><a href="https://github.com/tiann/iDroid">iDroid</a></h3>
-        <p class="contrib-intro">Runs unmodified iOS natively on Android, inside an ordinary app, alongside iPadOS, macOS, watchOS and tvOS (more than 21,000 stars on GitHub). I tested it on my Pixel 8a, tracked down problems and fixed them. Four of my changes are part of the project:</p>
+        <p class="contrib-intro">Runs unmodified iOS natively on Android, inside an ordinary app, alongside iPadOS, macOS, watchOS and tvOS (more than 21,000 stars on GitHub). I tested it on my Pixel 8a, tracked down problems and fixed them. Five of my changes are part of the project:</p>
         <ul class="contrib-list">
+            <li>
+              <p class="contrib-meta"><span class="area">app, guest</span> <a href="https://github.com/tiann/iDroid/pull/4026">#4026</a> · merged</p>
+              <h4><a href="https://github.com/tiann/iDroid/pull/4026">Send iOS’s AirDrop shares with Android’s Quick Share</a></h4>
+              <p>AirDrop never found anyone, because the radio link it needs is missing. Tapping AirDrop in iOS now hands the files to Quick Share, which can send them to iPhones nearby.</p>
+            </li>
             <li>
               <p class="contrib-meta"><span class="area">kernel</span> <a href="https://github.com/tiann/iDroid/pull/3856">#3856</a> · merged</p>
               <h4><a href="https://github.com/tiann/iDroid/pull/3856">Back off from processes iOS restarts after every memory-pressure kill</a></h4>
@@ -254,14 +280,6 @@
               <p class="contrib-meta"><span class="area">app</span> <a href="https://github.com/tiann/iDroid/pull/3857">#3857</a> · merged</p>
               <h4><a href="https://github.com/tiann/iDroid/pull/3857">Guide the child process limit as two visible steps</a></h4>
               <p>Clearer setup, including on Android 17, which hides whether developer options are on. Buttons open Android’s settings right at the entry to change.</p>
-            </li>
-        </ul>
-        <p class="contrib-sub">In review:</p>
-        <ul class="contrib-list">
-            <li>
-              <p class="contrib-meta"><span class="area">app, guest</span> <a href="https://github.com/tiann/iDroid/pull/4026">#4026</a> · in review</p>
-              <h4><a href="https://github.com/tiann/iDroid/pull/4026">Send iOS’s AirDrop shares with Android’s Quick Share</a></h4>
-              <p>AirDrop never found anyone, because the radio link it needs is missing. Tapping AirDrop in iOS now hands the files to Quick Share, which can send them to iPhones nearby.</p>
             </li>
         </ul>
         <p class="contrib-more">My bug report on swapped Home Screen icons (<a href="https://github.com/tiann/iDroid/issues/3860">#3860</a>) also prompted the icon-cache rebuild in diagnostics (<a href="https://github.com/tiann/iDroid/pull/4126">#4126</a>). <a href="https://github.com/tiann/iDroid/pulls?q=is%3Apr+author%3AMindstorms123">All my pull requests to iDroid</a></p>
