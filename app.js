@@ -1,5 +1,5 @@
 // Das Pad als Inhaltsverzeichnis: Tasten springen zu den Abschnitten,
-// die Taste des sichtbaren Abschnitts leuchtet. Ziffern 1–8 springen direkt.
+// die Taste des sichtbaren Abschnitts leuchtet. Ziffern 1–9 und 0 (Taste 10) springen direkt.
 (() => {
   const keys = [...document.querySelectorAll('.pad .key')];
   const sections = keys.map((k) => document.getElementById(k.dataset.target));
@@ -35,7 +35,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
-    const index = Number(e.key) - 1;
+    const index = e.key === '0' ? 9 : Number(e.key) - 1;
     if (!Number.isInteger(index) || index < 0 || index >= keys.length) return;
     tap(index);
     go(index);
