@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leon Wüste – Computer Engineering student at Hochschule Osnabrück</title>
-  <meta name="description" content="Leon Wüste studies Computer Engineering at Hochschule Osnabrück and builds apps and small hardware: notencloud, Flatrate, kladde, MyFood, MakroKeyboard and ESP32-C3 meter enclosures.">
+  <meta name="description" content="Leon Wüste studies Computer Engineering at Hochschule Osnabrück and builds apps and small hardware: notencloud, Flatrate, kladde, MyFood, MakroKeyboard, ESP32-C3 meter enclosures and self-hosted Home Assistant infrastructure.">
   <meta name="theme-color" content="#eef0f3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -233,17 +233,34 @@
           <div class="body">
             <p class="kind">Parametric 3D-print enclosures and ESPHome configs</p>
             <h3>ESP32-C3 Meter Enclosures</h3>
-            <p>Support-free, glue-free snap-fit enclosures for reading BK-G4 M gas meters (Meder MK04-1A71B reed sensor) and Engelmann SensoStar E heat meters (Hichi TTL IR reader with 6× Ø 6×2 mm magnets and optional 0.4 mm clip-on faceplate) with an ESP32-C3 Super Mini.</p>
+            <p>Support-free, glue-free snap-fit enclosures for reading BK-G4 M gas meters (trimmed Meder MK04-1A66B reed sensor in the IN-Z61 recess) and Engelmann SensoStar E heat meters (Hichi TTL IR reader, 28.2 mm PCB with anti-rotation pins and press-fit 6× Ø 6×2 mm magnets) using an ESP32-C3 Super Mini.</p>
             <ul class="points">
-              <li>Five-point snap-fit lid, internal PCB hold-downs and 45° teardrop M5 mount</li>
-              <li>Fully parametric OpenSCAD files for custom magnet and screw sizes</li>
-              <li>Includes starter ESPHome configs for Home Assistant (multi-head UART switching)</li>
+              <li>Five-point snap-fit lid, internal PCB hold-downs, anti-rotation notches and 45° teardrop M5 mount</li>
+              <li>Verified trigger height, press-fit magnet pockets (no faceplate needed) and fully parametric OpenSCAD files</li>
+              <li>Includes ESPHome configs for Home Assistant Energy Dashboard (debounce, cooldown, LED feedback &amp; multi-head UART switching)</li>
             </ul>
             <p class="stack">OpenSCAD, PETG, ESP32-C3, ESPHome</p>
             <p class="links">
               <a class="btn btn-small" href="https://github.com/Mindstorms123/esp32-c3-meter-enclosures">Source code</a>
               <a class="doi" href="https://doi.org/10.5281/zenodo.25760590">DOI 10.5281/zenodo.25760590</a>
             </p>
+          </div>
+        </article>
+
+        <article class="project" id="home-assistant" style="--tint: #dce6f5">
+          <div class="media media-pad">
+            <img src="img/home-assistant.svg" width="640" height="420" loading="lazy" alt="Architecture diagram of a local-first Home Assistant setup with ESP32-C3 sensors, custom Web Component dashboard, Frigate NVR, VictoriaMetrics, Grafana and Uptime Kuma.">
+          </div>
+          <div class="body">
+            <p class="kind">Custom Web Components, monitoring stack and automation</p>
+            <h3>Home Assistant &amp; Local Infrastructure</h3>
+            <p>A local-first smart-home dashboard built with custom Web Components (Shadow DOM) on top of Home Assistant, paired with a Docker observability and NVR stack for cameras, energy monitoring and automated utility tariff syncing.</p>
+            <ul class="points">
+              <li>Custom cards: interactive SVG floor plans, animated heating-room schematic, robot-vacuum control, 3D-printer view and a pinch-to-zoom Frigate snapshot gallery with face labels</li>
+              <li>Dedicated kiosk layout separated by HA user visibility, plus stream watchdog recovery via decoded frame counts</li>
+              <li>Docker stack with Frigate (OpenVINO iGPU), VictoriaMetrics, Grafana, Uptime Kuma status page, Python PDF tariff sync and staggered nightly patch updates</li>
+            </ul>
+            <p class="stack">JavaScript, Web Components, Home Assistant, Docker, Frigate, Grafana, VictoriaMetrics, Python</p>
           </div>
         </article>
       </section>

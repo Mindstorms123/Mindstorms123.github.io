@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Architecture diagram of a self-hosted Home Assistant setup with ESP32-C3 nodes, custom Web Component dashboard, Frigate NVR, VictoriaMetrics, Grafana and Uptime Kuma.">
+  <defs>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#15202b" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <!-- Subtle drafting grid -->
+  <g stroke="#1e3a5f" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640"/>
+    <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
+  </g>
+
+  <!-- Connection lines -->
+  <g fill="none" stroke-linecap="round" stroke-width="2.5">
+    <path d="M 192 128 L 246 128" stroke="#0d9488"/>
+    <path d="M 396 128 L 448 128" stroke="#2563eb"/>
+    <path d="M 321 186 L 321 240" stroke="#475569" stroke-dasharray="6 5"/>
+    <path d="M 192 298 L 246 298" stroke="#d97706"/>
+    <path d="M 396 298 L 448 298" stroke="#2563eb"/>
+  </g>
+
+  <!-- Left top: ESP32-C3 Edge Nodes -->
+  <g transform="translate(36, 68)" filter="url(#sh)">
+    <rect width="156" height="118" rx="12" fill="#179b88" stroke="#0d5b50" stroke-width="2"/>
+    <text x="16" y="28" fill="#e6f5f2" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">EDGE NODES</text>
+    <text x="16" y="52" fill="#fff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ESP32-C3</text>
+    <text x="16" y="74" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="11.5">Gas meter (reed)</text>
+    <text x="16" y="92" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="11.5">Heat meters (IR TTL)</text>
+    <text x="16" y="108" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="10">ESPHome · OTA</text>
+  </g>
+
+  <!-- Center top: Home Assistant Hub -->
+  <g transform="translate(246, 56)" filter="url(#sh)">
+    <rect width="150" height="130" rx="12" fill="#1e3a5f" stroke="#0f172a" stroke-width="2"/>
+    <text x="16" y="28" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">RASPBERRY PI</text>
+    <text x="16" y="52" fill="#fff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Home Assistant</text>
+    <text x="16" y="76" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">Custom Web Components</text>
+    <text x="16" y="94" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5">Energy &amp; Automations</text>
+    <text x="16" y="114" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10">Daily backup · 04:30</text>
+  </g>
+
+  <!-- Right top: Custom UI / Kiosk -->
+  <g transform="translate(448, 68)" filter="url(#sh)">
+    <rect width="156" height="118" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="16" y="28" fill="#2563eb" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">DASHBOARD</text>
+    <text x="16" y="52" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">Web &amp; Kiosk UI</text>
+    <text x="16" y="74" fill="#475569" font-family="system-ui, sans-serif" font-size="11.5">Floor plan &amp; rooms</text>
+    <text x="16" y="92" fill="#475569" font-family="system-ui, sans-serif" font-size="11.5">Heating SVG · Vacuum</text>
+    <text x="16" y="108" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">Shadow DOM · Mobile</text>
+  </g>
+
+  <!-- Left bottom: Tariff Sync -->
+  <g transform="translate(36, 240)" filter="url(#sh)">
+    <rect width="156" height="118" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="16" y="28" fill="#b45309" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">AUTOMATION</text>
+    <text x="16" y="52" fill="#451a03" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">Tariff Sync</text>
+    <text x="16" y="74" fill="#78350f" font-family="system-ui, sans-serif" font-size="11.5">Utility PDF parser</text>
+    <text x="16" y="92" fill="#78350f" font-family="system-ui, sans-serif" font-size="11.5">VAT &amp; sanity checks</text>
+    <text x="16" y="108" fill="#92400e" font-family="ui-monospace, monospace" font-size="10">Python · systemd timer</text>
+  </g>
+
+  <!-- Center bottom: Docker NUC Stack -->
+  <g transform="translate(246, 240)" filter="url(#sh)">
+    <rect width="150" height="118" rx="12" fill="#24364a" stroke="#0f172a" stroke-width="2"/>
+    <text x="16" y="28" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">DOCKER HOST</text>
+    <text x="16" y="52" fill="#fff" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">Frigate NVR</text>
+    <text x="16" y="74" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">OpenVINO iGPU</text>
+    <text x="16" y="92" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Faces · Audio · Zones</text>
+    <text x="16" y="108" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10">Snapshot gallery</text>
+  </g>
+
+  <!-- Right bottom: Observability -->
+  <g transform="translate(448, 240)" filter="url(#sh)">
+    <rect width="156" height="118" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <text x="16" y="28" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">OBSERVABILITY</text>
+    <text x="16" y="52" fill="#fff" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">Metrics &amp; Uptime</text>
+    <text x="16" y="74" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">VictoriaMetrics (36 m)</text>
+    <text x="16" y="92" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11.5">Grafana · Uptime Kuma</text>
+    <text x="16" y="108" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="10">Staggered night updates</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="320" y="394" text-anchor="middle" fill="#334155" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.05em">LOCAL-FIRST · ZERO CLOUD DEPENDENCIES · SELF-HOSTED</text>
+</svg>
