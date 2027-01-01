@@ -128,7 +128,7 @@ a { color: var(--link); text-underline-offset: .18em; }
   fill: none; stroke: #f1f0ea; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   transition: stroke 140ms;
 }
-.key-label { font-size: .66rem; line-height: 1; font-weight: 560; color: #a9b0b8; letter-spacing: .01em; }
+.key-label { font-size: .66rem; line-height: 1; font-weight: 560; color: #a9b0b8; letter-spacing: .01em; white-space: nowrap; }
 .hotkey {
   position: absolute; top: 14%; left: 16%;
   font-size: .62rem; font-weight: 600; color: #6f767f;
@@ -388,7 +388,7 @@ h1 {
     transform: translateX(-50%);
   }
   .case { padding: 7px; border-radius: 12px; }
-  .pad { grid-template-columns: repeat(6, 44px); gap: 7px; padding: 7px; }
+  .pad { grid-template-columns: repeat(8, 38px); gap: 6px; padding: 6px; }
   .key-label, .hotkey, .rail-note { display: none; }
   .legend { width: 52%; }
   .cap { transform: translateY(-3px); box-shadow: 0 3px 0 #0b0c0e; }
@@ -409,7 +409,7 @@ h1 {
 @media (max-width: 420px) {
   .hero-id { gap: 16px; }
   .avatar { width: 72px; height: 72px; }
-  .pad { grid-template-columns: repeat(6, 40px); }
+  .pad { grid-template-columns: repeat(8, 34px); gap: 5px; padding: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
